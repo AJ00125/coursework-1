@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Devices Dashboard - User Profiles</title>
+    <!-- Modern Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #131b2e;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.95);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --accent-green: #10b981;
+            --accent-blue: #0ea5e9;
+            --font-main: 'Outfit', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        /* Navigation Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--accent-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-title h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-title p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Modern Button Styles */
+        .btn {
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            border: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Stats Cards Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.users {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+        }
+
+        .stat-icon.locations {
+            background: rgba(14, 165, 233, 0.15);
+            color: #38bdf8;
+        }
+
+        .stat-icon.companies {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* Profile Cards Grid */
+        .grid-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grid-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-badge {
+            background-color: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.75rem;
+        }
+
+        /* Profile Card component */
+        .profile-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+            opacity: 0.6;
+            transition: var(--transition-smooth);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            background: var(--bg-card-hover);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-card:hover::before {
+            height: 6px;
+            opacity: 1;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #a855f7;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .user-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .user-handle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Detail Items */
+        .detail-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .detail-title {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .detail-icon {
+            font-size: 1rem;
+            width: 20px;
+            opacity: 0.7;
+        }
+
+        .detail-item a {
+            color: #818cf8;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .detail-item a:hover {
+            color: #a855f7;
+            text-decoration: underline;
+        }
+
+        /* Card Section Badges */
+        .section-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 0.5rem 0;
+        }
+
+        /* Footer styling */
+        footer {
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-note {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+                margin-bottom: 2rem;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Dashboard Navigation -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon">S</div>
+                <div class="logo-title">
+                    <h1>Smart Devices Gateway</h1>
+                    <p>Course Project &bull; API &amp; MQTT Integrations</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="refresh-btn">
+                    <span style="font-size: 1.1rem;">&#8635;</span> Sync Fresh API
+                </button>
+                <a href="/api/users" class="btn" target="_blank">
+                    <span>&#123;&#125;</span> View API JSON
+                </a>
+            </div>
+        </header>
+
+        <!-- Dynamic Statistics Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon users">&#128101;</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Node Connections</span>
+                    <span class="stat-value" id="stats-total">{{ users|length }}</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon locations">&#128205;</div>
+                <div class="stat-info">
+                    <span class="stat-label">Unique Locations</span>
+                    <span class="stat-value" id="stats-locations">10</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon companies">&#128188;</div>
+                <div class="stat-info">
+                    <span class="stat-label">Registered Networks</span>
+                    <span class="stat-value" id="stats-companies">10</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Header -->
+        <div class="grid-header">
+            <div class="grid-title">
+                Connected Devices / Users
+                <span class="grid-badge" id="badge-total">{{ users|length }} online</span>
+            </div>
+        </div>
+
+        <!-- Dashboard User Profiles Grid -->
+        <section class="profiles-grid" id="profiles-container">
+            {% for user in users %}
+            <div class="profile-card">
+                <div class="card-header">
+                    <div class="avatar">{{ user.name[0] }}</div>
+                    <div class="user-meta">
+                        <h2 class="user-name">{{ user.name }}</h2>
+                        <span class="user-handle">@{{ user.username }}</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Contact Details -->
+                    <div class="detail-group">
+                        <span class="detail-title">Contact &amp; Web</span>
+                        <div class="detail-item">
+                            <span class="detail-icon">&#9993;</span>
+                            <a href="mailto:{{ user.email }}">{{ user.email }}</a>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">&#128222;</span>
+                            <span>{{ user.phone }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">&#127760;</span>
+                            <a href="http://{{ user.website }}" target="_blank">www.{{ user.website }}</a>
+                        </div>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <!-- Address details -->
+                    <div class="detail-group">
+                        <span class="detail-title">Device Location (Address)</span>
+                        <div class="detail-item">
+                            <span class="detail-icon">&#128204;</span>
+                            <span>{{ user.address.suite }}, {{ user.address.street }}, {{ user.address.city }} ({{ user.address.zipcode }})</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">&#127757;</span>
+                            <span style="font-size: 0.8rem; color: var(--text-secondary);">Geo: lat {{ user.address.geo.lat }}, lng {{ user.address.geo.lng }}</span>
+                        </div>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <!-- Company and network node details -->
+                    <div class="detail-group">
+                        <span class="detail-title">Organization Node</span>
+                        <div class="detail-item">
+                            <span class="detail-icon">&#127985;</span>
+                            <span style="font-weight: 500;">{{ user.company.name }}</span>
+                        </div>
+                        <div class="detail-item" style="font-style: italic; font-size: 0.8rem; color: var(--text-secondary);">
+                            <span>"{{ user.company.catchPhrase }}"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="profile-card" style="grid-column: 1 / -1; padding: 3rem; text-align: center;">
+                <p>No user profile details loaded. Click "Sync Fresh API" above.</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-note">
+                <span class="pulse-indicator"></span>
+                <span>MQTT Client Status: Ready to publish to broker.hivemq.com</span>
+            </div>
+            <div>Programming of Smart Devices Course Project &copy; 2026</div>
+        </footer>
+    </div>
+
+    <!-- Interactive JS Script -->
+    <script>
+        document.getElementById('refresh-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('refresh-btn');
+            btn.innerHTML = '<span style="font-size: 1.1rem; display:inline-block; animation: spin 1s linear infinite;">&#8635;</span> Syncing...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/api/users');
+                if (!response.ok) throw new Error('API failed');
+                const users = await response.json();
+                
+                // Update UI elements dynamically
+                document.getElementById('stats-total').innerText = users.length;
+                document.getElementById('badge-total').innerText = `${users.length} online`;
+
+                // Update company and location count (JSONPlaceholder returns 10 users with distinct cities & companies)
+                const uniqueCities = new Set(users.map(u => u.address.city)).size;
+                const uniqueCompanies = new Set(users.map(u => u.company.name)).size;
+                document.getElementById('stats-locations').innerText = uniqueCities;
+                document.getElementById('stats-companies').innerText = uniqueCompanies;
+
+                const container = document.getElementById('profiles-container');
+                if (users.length === 0) {
+                    container.innerHTML = `
+                        <div class="profile-card" style="grid-column: 1 / -1; padding: 3rem; text-align: center;">
+                            <p>No user profile details loaded. Click "Sync Fresh API" above.</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = users.map(user => `
+                        <div class="profile-card">
+                            <div class="card-header">
+                                <div class="avatar">${user.name[0]}</div>
+                                <div class="user-meta">
+                                    <h2 class="user-name">${user.name}</h2>
+                                    <span class="user-handle">@${user.username}</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="detail-group">
+                                    <span class="detail-title">Contact &amp; Web</span>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">&#9993;</span>
+                                        <a href="mailto:${user.email}">${user.email}</a>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">&#128222;</span>
+                                        <span>${user.phone}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">&#127760;</span>
+                                        <a href="http://${user.website}" target="_blank">www.${user.website}</a>
+                                    </div>
+                                </div>
+                                <div class="section-divider"></div>
+                                <div class="detail-group">
+                                    <span class="detail-title">Device Location (Address)</span>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">&#128204;</span>
+                                        <span>${user.address.suite}, ${user.address.street}, ${user.address.city} (${user.address.zipcode})</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">&#127757;</span>
+                                        <span style="font-size: 0.8rem; color: var(--text-secondary);">Geo: lat ${user.address.geo.lat}, lng ${user.address.geo.lng}</span>
+                                    </div>
+                                </div>
+                                <div class="section-divider"></div>
+                                <div class="detail-group">
+                                    <span class="detail-title">Organization Node</span>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">&#127985;</span>
+                                        <span style="font-weight: 500;">${user.company.name}</span>
+                                    </div>
+                                    <div class="detail-item" style="font-style: italic; font-size: 0.8rem; color: var(--text-secondary);">
+                                        <span>"${user.company.catchPhrase}"</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Could not update user profiles. Check if Flask is running.');
+            } finally {
+                btn.innerHTML = '<span style="font-size: 1.1rem;">&#8635;</span> Sync Fresh API';
+                btn.disabled = false;
+            }
+        });
+
+        // Add spinning keyframe dynamically
+        const style = document.createElement('style');
+        style.type = 'text/css';
+        style.innerHTML = '@keyframes spin { 100% { transform: rotate(-360deg); } }';
+        document.getElementsByTagName('head')[0].appendChild(style);
+    </script>
+</body>
+</html>
